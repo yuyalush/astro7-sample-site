@@ -1,0 +1,53 @@
+---
+title: 'WSL上でAstro 7.0環境を構築する'
+description: 'Windows Subsystem for Linux (WSL) でAstro 7.0の開発環境を用意する際のポイントをまとめます。'
+pubDate: 2026-06-28
+tags: ['wsl', 'setup', 'nodejs']
+---
+
+Astro 7.0はNode.js 22.12以上を要求します。WSLのディストリビューションに入っている
+Node.jsのバージョンが古い場合、`npm create astro@latest` の実行時点でエラーになるので
+事前にバージョンを確認しておきましょう。
+
+```bash
+node -v
+```
+
+## nvmでNode 22系を導入する
+
+システムのNode.jsを直接アップグレードする代わりに、`nvm` (Node Version Manager) を使うと
+プロジェクトごとにバージョンを切り替えやすく安全です。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+nvm install 22
+nvm alias default 22
+```
+
+## プロジェクトを作成する
+
+```bash
+npm create astro@latest . -- --template minimal --install --typescript strict
+```
+
+## 開発サーバーの起動とWindows側からのアクセス
+
+WSL2では `localhost` がWindows側にも自動転送されるため、WSL内で
+
+```bash
+npm run dev
+```
+
+を実行すれば、Windows側のブラウザから `http://localhost:4321` でそのままアクセスできます。
+ポートが競合する場合は `astro dev --port 4322` のように明示的に指定してください。
+
+## Astro 7とAIコーディングエージェント
+
+Astro 7.0は、GitHub CopilotのようなAIコーディングエージェントが操作していることを検知すると
+挙動を調整する機能を持っています。`astro dev --background` を使うとdevサーバーを
+バックグラウンドプロセスとして起動でき、`--log-format json` (または設定側の `logHandlers.json()`)
+と組み合わせることで、ログを構造化されたJSONとして出力させることも可能です。
+CLIツール越しにAstroを操作するときに特に有用です。

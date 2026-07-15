@@ -1,0 +1,22 @@
+---
+title: 'Astro 7.0がやってきた: 何が変わったのか'
+description: 'Astro 7.0のリリースで導入された主要な変更点をまとめて紹介します。'
+pubDate: 2026-06-15
+tags: ['astro7', 'release-notes']
+---
+
+Astro 7.0がリリースされました。今回のメジャーアップデートは新機能の追加だけでなく、
+コンパイラとビルドパイプラインの中身を丸ごと作り直した、パフォーマンス重視のリリースです。
+
+## ハイライト
+
+- **Rust製コンパイラ**: `.astro` ファイルをコンパイルする処理系がGoからRustに置き換わりました。より厳密なHTML/CSSの検証が行われるようになった一方、ビルドは高速化しています。
+- **Sätteri Markdownパイプライン**: MarkdownとMDXのレンダリングがremark/rehypeベースから、Rust製の新しい処理系「Sätteri」に置き換わりました。
+- **Vite 8 + Rolldown**: バンドラーがesbuild/Rollupの組み合わせから、Rust製の単一バンドラーRolldownを使うVite 8へ移行し、ビルドが最大61%高速化。
+- **Queued Rendering Engine**: サイトのレンダリングがキュー方式のエンジンに刷新され、最大2.4倍高速に。
+- **Advanced Routing (`src/fetch.ts`)**: リクエストパイプライン全体を自分のコードで組み替えられる新しい仕組み。
+- **安定版のRoute Caching**: オンデマンドレンダリングされるルートに対して、宣言的なキャッシュ制御が可能に。
+
+このサイト自体もAstro 7.0で構築されており、`src/fetch.ts` によるカスタムルーティングと
+`Astro.cache` / `context.cache` を使ったキャッシュ制御を実際に使っています。
+それぞれの詳しい解説は他の記事、および `docs/LEARNING_GUIDE.md` を参照してください。

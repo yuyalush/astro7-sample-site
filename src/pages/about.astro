@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About">
+	<h1>About</h1>
+	<p>
+		本サイトは学習目的で作成されたAstro 7.0のサンプルプロジェクトです。
+		リポジトリ: <code>astro7-sample-site</code>
+	</p>
+	<h2>使用しているAstro 7の機能</h2>
+	<ul>
+		<li>Content Collections (<code>src/content.config.ts</code> + MDX)</li>
+		<li>
+			Advanced Routing / <code>src/fetch.ts</code>(<a href="/blog/advanced-routing/">解説記事</a>)
+		</li>
+		<li>
+			安定版 Route Caching (<code>Astro.cache</code> / <code>context.cache</code>) — 
+			<a href="/blog/route-caching/">解説記事</a>
+		</li>
+		<li>Sätteri Markdownパイプラインによる高速なMDXレンダリング</li>
+	</ul>
+	<p>詳しい手順は <code>docs/LEARNING_GUIDE.md</code> を参照してください。</p>
+</Layout>

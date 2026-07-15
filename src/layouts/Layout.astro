@@ -1,0 +1,79 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = 'Astro 7.0の学習用サンプルサイト' } = Astro.props;
+---
+
+<html lang="ja">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title} | Astro 7 Sample Site</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+				font-family: system-ui, sans-serif;
+			}
+			body {
+				max-width: 760px;
+				margin: 0 auto;
+				padding: 2rem 1.5rem 4rem;
+				line-height: 1.7;
+			}
+			nav {
+				display: flex;
+				gap: 1.25rem;
+				margin-bottom: 2.5rem;
+				font-weight: 600;
+			}
+			nav a {
+				color: inherit;
+				text-decoration: none;
+			}
+			nav a:hover {
+				text-decoration: underline;
+			}
+			footer {
+				margin-top: 4rem;
+				padding-top: 1.5rem;
+				border-top: 1px solid #8884;
+				font-size: 0.85rem;
+				opacity: 0.75;
+			}
+			code {
+				background: #8882;
+				padding: 0.1rem 0.35rem;
+				border-radius: 0.3rem;
+			}
+			.tag {
+				display: inline-block;
+				font-size: 0.75rem;
+				padding: 0.15rem 0.5rem;
+				border-radius: 999px;
+				background: #6366f122;
+				margin-right: 0.4rem;
+			}
+		</style>
+	</head>
+	<body>
+		<nav>
+			<a href="/">Home</a>
+			<a href="/blog">Blog</a>
+			<a href="/about">About</a>
+			<a href="/admin">Admin (demo)</a>
+		</nav>
+		<main>
+			<slot />
+		</main>
+		<footer>
+			Built with <a href="https://astro.build">Astro 7.0</a> — see
+			<code>docs/LEARNING_GUIDE.md</code> for the walkthrough of every feature used here.
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,45 @@
+---
+title: 'src/fetch.tsで学ぶAdvanced Routing'
+description: 'Astro 7.0の目玉機能、src/fetch.tsによるリクエストパイプラインのカスタマイズを解説します。'
+pubDate: 2026-06-20
+tags: ['astro7', 'routing', 'fetch']
+---
+
+Astro 7.0では、デフォルトのリクエスト処理パイプライン(トレイリングスラッシュの正規化 →
+リダイレクト → セッション → アクション → ミドルウェア → ページレンダリング → i18n → キャッシュ)
+を丸ごと自分のコードに置き換えられる **Advanced Routing** が導入されました。
+
+## `src/fetch.ts` とは
+
+プロジェクトルートに `src/fetch.ts` を置き、`fetch()` メソッドを持つオブジェクトを
+デフォルトエクスポートすると、Astroは全リクエストをそのハンドラーに渡すようになります。
+`src/middleware.ts` と同じ「予約されたファイル名」の仲間です。
+
+```ts
+import type { Fetchable } from 'astro';
+
+export default {
+  async fetch(request: Request): Promise<Response> {
+    return new Response('Hello from advanced routing!');
+  },
+} satisfies Fetchable;
+```
+
+## Astroの標準パイプラインを活かしたまま拡張する
+
+`astro/fetch` からインポートできる `astro()` ヘルパーを使うと、
+既定のパイプラインの前後に自分のロジックを差し込めます。認証ガードやロギング、
+共通ヘッダーの付与など「ちょっとだけ処理を挟みたい」場合に最適です。
+
+このサイトの `src/fetch.ts` では、`/admin` 配下へのアクセスをクッキーで簡易的にガードしつつ、
+レスポンスに `X-Powered-By: Astro-7-Sample` ヘッダーを付与しています。
+
+## パイプラインを完全に組み替える
+
+`astro/fetch` の個々のハンドラー(`actions`, `middleware`, `pages`, `i18n` など)や、
+Hono互換ラッパーを提供する `astro/hono` を使えば、実行順序を自由に組み替えたり、
+不要な機能を省略したりできます。Honoを使い慣れているチームであれば、
+`src/fetch.ts` からHonoアプリをエクスポートするという選択肢も用意されています。
+
+詳しくは学習ガイド `docs/LEARNING_GUIDE.md` の該当セクション、
+および [公式ドキュメント](https://docs.astro.build/en/guides/routing/#advanced-routing) を参照してください。

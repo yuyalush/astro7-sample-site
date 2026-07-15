@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = false; // src/fetch.ts のクッキーガード対象になっているため
+---
+
+<Layout title="Admin (demo)">
+	<h1>Admin エリア (デモ)</h1>
+	<p>
+		このページへのアクセスは <code>src/fetch.ts</code> の <code>astro()</code> ラッパーの前段で
+		クッキーチェックされています。<code>admin_session</code> クッキーが無い状態でアクセスすると
+		<code>/</code> にリダイレクトされます。ここが表示できている場合、そのクッキー付きで
+		アクセスできたということです。
+	</p>
+	<p>
+		このページのレスポンスには <code>src/fetch.ts</code> が付与する
+		<code>x-admin-guard: passed</code> ヘッダーが含まれています。ブラウザの開発者ツールの
+		ネットワークタブか、次のコマンドで確認できます:
+	</p>
+	<pre><code>curl -I --cookie "admin_session=1" http://localhost:4321/admin</code></pre>
+</Layout>

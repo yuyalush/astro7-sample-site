@@ -1,0 +1,55 @@
+---
+title: 'Route Cachingでオンデマンドレンダリングを高速化する'
+description: 'Astro 7.0で安定版になったRoute Caching APIの使い方を、本サイトのAPIエンドポイントを例に解説します。'
+pubDate: 2026-06-25
+tags: ['astro7', 'caching', 'performance']
+---
+
+静的サイト生成(SSG)で作られたページはビルド時に固定されるため基本的に高速ですが、
+`export const prerender = false` を指定してオンデマンドレンダリングにしたページやAPIルートは、
+リクエストのたびにサーバー側で処理が走ります。Astro 7.0では、こうしたルートに対して
+プラットフォーム非依存の **Route Caching API** が使えるようになりました。
+
+## キャッシュプロバイダーを設定する
+
+キャッシュを使うには、まず `astro.config.mjs` でプロバイダーを指定します。
+このサイトでは組み込みのインメモリプロバイダー `memoryCache()` を使っています。
+
+```js
+import { defineConfig, memoryCache } from 'astro/config';
+
+export default defineConfig({
+  adapter: node({ mode: 'standalone' }),
+  cache: { provider: memoryCache() },
+});
+```
+
+本番でNetlify/Vercel/Cloudflareにデプロイする場合は、それぞれのアダプターが提供する
+CDNキャッシュプロバイダー(`cacheNetlify()` など)に差し替えることで、
+サーバーを経由せずCDNから直接キャッシュを返せます。
+
+## `context.cache` を使う
+
+`.astro` ページでは `Astro.cache`、APIルートやミドルウェアでは `context.cache` として
+キャッシュ操作用のオブジェクトが提供されます。
+
+```ts
+// src/pages/api/tags.ts
+export function GET(context) {
+  context.cache.set({ maxAge: 60, swr: 30, tags: ['tags'] });
+  return Response.json({ tags: ['astro', 'wsl', 'mdx'] });
+}
+```
+
+- `maxAge`: 何秒間「新鮮」とみなすか
+- `swr` (stale-while-revalidate): 期限切れ後もその秒数はバックグラウンド更新しながら古い内容を返す
+- `tags`: あとで `cache.invalidate({ tags })` によりまとめて無効化するためのラベル
+
+## `routeRules` で既定値を宣言する
+
+個々のルートで毎回 `cache.set()` を書く代わりに、`astro.config.mjs` の `routeRules` で
+パターンごとの既定キャッシュ設定を宣言できます。本サイトでは `/api/tags` に対して
+`maxAge: 60, swr: 30` を設定しています。
+
+このサイトの `/api/tags` エンドポイントで実際に動作を確認できます
+(`curl -I http://localhost:4321/api/tags` でキャッシュ関連のレスポンスヘッダーを見てみましょう)。
