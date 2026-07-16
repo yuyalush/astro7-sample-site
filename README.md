@@ -8,6 +8,8 @@ Advanced Routing (`src/fetch.ts`)、安定版Route Cachingなど、Astro 7で新
 
 詳しい解説と手順は **[docs/LEARNING_GUIDE.md](./docs/LEARNING_GUIDE.md)** を参照してください。
 
+どういった使いどころが考えられるか、どのようなサービスと組み合わせるアーキテクチャが考えられるかについては、 **[docs/REPORT.md](./docs/REPORT.md)** に考察がまとめられています。
+
 ## クイックスタート (WSL)
 
 ```sh
