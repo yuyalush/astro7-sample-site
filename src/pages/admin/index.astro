@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-export const prerender = false; // src/fetch.ts のクッキーガード対象になっているため
+// 注: SSR 環境では prerender = false を設定し、src/fetch.ts のクッキーガード対象にします。
+// 静的ビルド (GitHub Pages) ではこのページは静的 HTML としてプリレンダリングされます。
 ---
 
 <Layout title="Admin (demo)">
