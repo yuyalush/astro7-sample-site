@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Layout title="About">
@@ -12,11 +13,11 @@ import Layout from '../layouts/Layout.astro';
 	<ul>
 		<li>Content Collections (<code>src/content.config.ts</code> + MDX)</li>
 		<li>
-			Advanced Routing / <code>src/fetch.ts</code>(<a href="/blog/advanced-routing/">解説記事</a>)
+			Advanced Routing / <code>src/fetch.ts</code>(<a href={`${base}/blog/advanced-routing/`}>解説記事</a>)
 		</li>
 		<li>
 			安定版 Route Caching (<code>Astro.cache</code> / <code>context.cache</code>) — 
-			<a href="/blog/route-caching/">解説記事</a>
+			<a href={`${base}/blog/route-caching/`}>解説記事</a>
 		</li>
 		<li>Sätteri Markdownパイプラインによる高速なMDXレンダリング</li>
 	</ul>

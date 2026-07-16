@@ -4,6 +4,8 @@ Astro **7.0** で構築した学習用サンプルサイトです。Rustコン�
 Advanced Routing (`src/fetch.ts`)、安定版Route Cachingなど、Astro 7で新しく入った機能を
 実際に動かして確認できる構成になっています。
 
+🌐 **公開サイト**: [https://yuyalush.github.io/astro7-sample-site/](https://yuyalush.github.io/astro7-sample-site/)
+
 詳しい解説と手順は **[docs/LEARNING_GUIDE.md](./docs/LEARNING_GUIDE.md)** を参照してください。
 
 ## クイックスタート (WSL)

@@ -1,27 +1,20 @@
 // @ts-check
-import { defineConfig, memoryCache } from 'astro/config';
+import { defineConfig } from 'astro/config';
 
 import mdx from '@astrojs/mdx';
-import node from '@astrojs/node';
 
 // https://astro.build/config
 export default defineConfig({
+  // GitHub Pages のデプロイ先 URL と base パス
+  site: 'https://yuyalush.github.io',
+  base: '/astro7-sample-site',
+
+  output: 'static',
+
   integrations: [mdx()],
 
-  adapter: node({
-    mode: 'standalone'
-  }),
-
-  // Astro 7.0: 安定版のルートキャッシュ機能。
-  // ここではプラットフォーム非依存のインメモリプロバイダーを使用する。
-  // (本番でNetlify/Vercel/CloudflareにデプロイするならCDNプロバイダーに差し替え可能)
-  cache: {
-    provider: memoryCache(),
-  },
-
-  // オンデマンドレンダリングされるルートに対するキャッシュ既定値を宣言的に設定できる。
-  // /api/tags は src/pages/api/tags.ts (prerender = false) で cache.set() を呼び出して上書きする。
-  routeRules: {
-    '/api/tags': { maxAge: 60, swr: 30 },
-  },
+  // 注: @astrojs/node アダプター、Route Caching (cache/routeRules)、
+  // Advanced Routing (src/fetch.ts) は SSR 環境向けの Astro 7.0 機能です。
+  // GitHub Pages は静的ホスティングのため、これらの機能はローカル SSR 実行時のみ動作します。
+  // SSR 実行例: npm install @astrojs/node && astro dev (node アダプター付き)
 });
